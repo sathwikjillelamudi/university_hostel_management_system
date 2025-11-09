@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Add Student - Hostel Management{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-user-plus"></i> Add New Student</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" novalidate>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="student_id" class="form-label">Student ID *</label>
+                            <input type="text" class="form-control" id="student_id" name="student_id"
+                                   value="{{ request.form.student_id if request.form else '' }}" required>
+                            {% if 'student_id' in errors %}
+                                <div class="text-danger">{{ errors.student_id }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="name" class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" id="name" name="name"
+                                   value="{{ request.form.name if request.form else '' }}" required>
+                            {% if 'name' in errors %}
+                                <div class="text-danger">{{ errors.name }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email *</label>
+                            <input type="email" class="form-control" id="email" name="email"
+                                   value="{{ request.form.email if request.form else '' }}" required>
+                            {% if 'email' in errors %}
+                                <div class="text-danger">{{ errors.email }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="contact_no" class="form-label">Contact Number *</label>
+                            <input type="tel" class="form-control" id="contact_no" name="contact_no"
+                                   value="{{ request.form.contact_no if request.form else '' }}" required>
+                            {% if 'contact_no' in errors %}
+                                <div class="text-danger">{{ errors.contact_no }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="date_of_birth" class="form-label">Date of Birth *</label>
+                            <input type="date" class="form-control" id="date_of_birth" name="date_of_birth"
+                                   value="{{ request.form.date_of_birth if request.form else '' }}" required>
+                            {% if 'date_of_birth' in errors %}
+                                <div class="text-danger">{{ errors.date_of_birth }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="gender" class="form-label">Gender *</label>
+                            <select class="form-select" id="gender" name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male" {% if request.form.gender == 'Male' %}selected{% endif %}>Male</option>
+                                <option value="Female" {% if request.form.gender == 'Female' %}selected{% endif %}>Female</option>
+                                <option value="Other" {% if request.form.gender == 'Other' %}selected{% endif %}>Other</option>
+                            </select>
+                            {% if 'gender' in errors %}
+                                <div class="text-danger">{{ errors.gender }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="department" class="form-label">Department *</label>
+                            <input type="text" class="form-control" id="department" name="department"
+                                   value="{{ request.form.department if request.form else '' }}" required>
+                            {% if 'department' in errors %}
+                                <div class="text-danger">{{ errors.department }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="course" class="form-label">Course *</label>
+                            <input type="text" class="form-control" id="course" name="course"
+                                   value="{{ request.form.course if request.form else '' }}" required>
+                            {% if 'course' in errors %}
+                                <div class="text-danger">{{ errors.course }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="enrollment_date" class="form-label">Enrollment Date *</label>
+                            <input type="date" class="form-control" id="enrollment_date" name="enrollment_date"
+                                   value="{{ request.form.enrollment_date if request.form else '' }}" required>
+                            {% if 'enrollment_date' in errors %}
+                                <div class="text-danger">{{ errors.enrollment_date }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="emergency_contact" class="form-label">Emergency Contact</label>
+                            <input type="tel" class="form-control" id="emergency_contact" name="emergency_contact"
+                                   value="{{ request.form.emergency_contact if request.form else '' }}">
+                            {% if 'emergency_contact' in errors %}
+                                <div class="text-danger">{{ errors.emergency_contact }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="address" class="form-label">Address</label>
+                        <textarea class="form-control" id="address" name="address" rows="3">{{ request.form.address if request.form else '' }}</textarea>
+                        {% if 'address' in errors %}
+                            <div class="text-danger">{{ errors.address }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('admin.students') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Students
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Add Student
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

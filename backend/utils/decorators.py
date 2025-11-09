@@ -1,0 +1,44 @@
+from functools import wraps
+from flask import session, redirect, url_for, flash, request
+
+def login_required(f):
+    """Decorator to require login for routes"""
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if 'user_id' not in session:
+            flash('Please log in to access this page.', 'warning')
+            return redirect(url_for('auth.login', next=request.url))
+        return f(*args, **kwargs)
+    return decorated_function
+
+def admin_required(f):
+    """Decorator to require admin role"""
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if 'user_id' not in session:
+            flash('Please log in to access this page.', 'warning')
+            return redirect(url_for('auth.login', next=request.url))
+
+        if session.get('user_type') != 'Admin':
+            flash('Access denied. Admin privileges required.', 'danger')
+            return redirect(url_for('auth.login'))
+
+        return f(*args, **kwargs)
+    return decorated_function
+
+def role_required(role):
+    """Decorator to require specific role"""
+    def decorator(f):
+        @wraps(f)
+        def decorated_function(*args, **kwargs):
+            if 'user_id' not in session:
+                flash('Please log in to access this page.', 'warning')
+                return redirect(url_for('auth.login', next=request.url))
+
+            if session.get('user_type') != role:
+                flash(f'Access denied. {role} privileges required.', 'danger')
+                return redirect(url_for('auth.login'))
+
+            return f(*args, **kwargs)
+        return decorated_function
+    return decorator

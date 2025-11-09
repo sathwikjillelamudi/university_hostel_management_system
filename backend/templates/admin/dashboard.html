@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Hostel Management{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h2>
+        <hr>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title">Total Students</h5>
+                        <h3>{{ stats.total_students|default(0) }}</h3>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-users fa-2x"></i>
+                    </div>
+                </div>
+                <a href="{{ url_for('admin.students') }}" class="btn btn-light btn-sm mt-2">View All</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title">Occupied Rooms</h5>
+                        <h3>{{ stats.occupied_rooms|default(0) }}</h3>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-bed fa-2x"></i>
+                    </div>
+                </div>
+                <a href="{{ url_for('admin.rooms') }}" class="btn btn-light btn-sm mt-2">View All</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title">Vacant Rooms</h5>
+                        <h3>{{ stats.vacant_rooms|default(0) }}</h3>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-door-open fa-2x"></i>
+                    </div>
+                </div>
+                <a href="{{ url_for('admin.rooms') }}" class="btn btn-light btn-sm mt-2">View All</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title">This Month Collection</h5>
+                        <h3>₹{{ stats.current_month_collection|default(0) }}</h3>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-rupee-sign fa-2x"></i>
+                    </div>
+                </div>
+                <a href="{{ url_for('admin.payments') }}" class="btn btn-light btn-sm mt-2">View All</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-bolt"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('admin.add_student') }}" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-user-plus"></i><br>Add Student
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('admin.add_room') }}" class="btn btn-success btn-lg w-100">
+                            <i class="fas fa-plus-circle"></i><br>Add Room
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('admin.add_allocation') }}" class="btn btn-warning btn-lg w-100">
+                            <i class="fas fa-exchange-alt"></i><br>Allocate Room
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('admin.add_payment') }}" class="btn btn-info btn-lg w-100">
+                            <i class="fas fa-money-bill-wave"></i><br>Record Payment
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-clock"></i> Recent Allocations</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_allocations %}
+                    <div class="list-group list-group-flush">
+                        {% for allocation in recent_allocations %}
+                            <div class="list-group-item">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1">{{ allocation.student_name }}</h6>
+                                    <small>{{ allocation.allocation_date.strftime('%d/%m/%Y') }}</small>
+                                </div>
+                                <p class="mb-1">Room {{ allocation.room_no }} - {{ allocation.block_name }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted">No recent allocations</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-exclamation-triangle"></i> Payment Defaulters</h5>
+            </div>
+            <div class="card-body">
+                {% if defaulters %}
+                    <div class="list-group list-group-flush">
+                        {% for defaulter in defaulters %}
+                            <div class="list-group-item">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1">{{ defaulter.name }}</h6>
+                                    <small class="text-danger">₹{{ defaulter.pending_amount }}</small>
+                                </div>
+                                <p class="mb-1">{{ defaulter.student_id }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted">No payment defaulters</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

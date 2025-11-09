@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}Reports - Hostel Management{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-chart-bar"></i> Reports & Analytics</h2>
+        </div>
+
+        <!-- Report Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-users fa-2x text-primary mb-2"></i>
+                        <h5 class="card-title">Occupancy Report</h5>
+                        <p class="card-text">Block-wise room occupancy statistics</p>
+                        <a href="{{ url_for('admin.occupancy_report') }}" class="btn btn-primary">View Report</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-credit-card fa-2x text-success mb-2"></i>
+                        <h5 class="card-title">Payment Report</h5>
+                        <p class="card-text">Monthly payment collection summary</p>
+                        <a href="{{ url_for('admin.payment_report') }}" class="btn btn-success">View Report</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-graduation-cap fa-2x text-info mb-2"></i>
+                        <h5 class="card-title">Department Report</h5>
+                        <p class="card-text">Student distribution by department</p>
+                        <a href="{{ url_for('admin.department_report') }}" class="btn btn-info">View Report</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-exclamation-triangle fa-2x text-warning mb-2"></i>
+                        <h5 class="card-title">Defaulters Report</h5>
+                        <p class="card-text">Students with pending payments</p>
+                        <a href="{{ url_for('admin.defaulters_report') }}" class="btn btn-warning">View Report</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card bg-primary text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="card-title">Total Students</h6>
+                                <h3>{{ stats.total_students }}</h3>
+                            </div>
+                            <i class="fas fa-users fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-success text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="card-title">Occupied Rooms</h6>
+                                <h3>{{ stats.occupied_rooms }}</h3>
+                            </div>
+                            <i class="fas fa-bed fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-info text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="card-title">This Month Collection</h6>
+                                <h3>₹{{ "%.0f"|format(stats.monthly_collection) }}</h3>
+                            </div>
+                            <i class="fas fa-rupee-sign fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-warning text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="card-title">Payment Defaulters</h6>
+                                <h3>{{ stats.defaulters_count }}</h3>
+                            </div>
+                            <i class="fas fa-exclamation-triangle fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Room Occupancy by Block</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="occupancyChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Payment Methods Distribution</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="paymentChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Occupancy Chart
+const occupancyCtx = document.getElementById('occupancyChart').getContext('2d');
+const occupancyChart = new Chart(occupancyCtx, {
+    type: 'bar',
+    data: {
+        labels: {{ block_labels|tojson }},
+        datasets: [{
+            label: 'Occupancy Rate (%)',
+            data: {{ occupancy_rates|tojson }},
+            backgroundColor: 'rgba(54, 162, 235, 0.5)',
+            borderColor: 'rgba(54, 162, 235, 1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100
+            }
+        }
+    }
+});
+
+// Payment Methods Chart
+const paymentCtx = document.getElementById('paymentChart').getContext('2d');
+const paymentChart = new Chart(paymentCtx, {
+    type: 'pie',
+    data: {
+        labels: {{ payment_labels|tojson }},
+        datasets: [{
+            data: {{ payment_data|tojson }},
+            backgroundColor: [
+                'rgba(255, 99, 132, 0.5)',
+                'rgba(54, 162, 235, 0.5)',
+                'rgba(255, 205, 86, 0.5)',
+                'rgba(75, 192, 192, 0.5)'
+            ],
+            borderColor: [
+                'rgba(255, 99, 132, 1)',
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 205, 86, 1)',
+                'rgba(75, 192, 192, 1)'
+            ],
+            borderWidth: 1
+        }]
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Student - Hostel Management{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-user-edit"></i> Edit Student</h2>
+            <a href="{{ url_for('admin.students') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Students
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5>Student Information</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('admin.update_student', student_id=student.id) }}">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="student_id" class="form-label">Student ID</label>
+                                <input type="text" class="form-control" id="student_id" name="student_id"
+                                       value="{{ student.student_id }}" readonly>
+                            </div>
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="name" name="name"
+                                       value="{{ student.name }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="email" name="email"
+                                       value="{{ student.email }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone *</label>
+                                <input type="tel" class="form-control" id="phone" name="phone"
+                                       value="{{ student.phone }}" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="department" class="form-label">Department *</label>
+                                <select class="form-control" id="department" name="department" required>
+                                    <option value="">Select Department</option>
+                                    <option value="Computer Science" {{ 'selected' if student.department == 'Computer Science' else '' }}>Computer Science</option>
+                                    <option value="Information Technology" {{ 'selected' if student.department == 'Information Technology' else '' }}>Information Technology</option>
+                                    <option value="Electronics" {{ 'selected' if student.department == 'Electronics' else '' }}>Electronics</option>
+                                    <option value="Mechanical" {{ 'selected' if student.department == 'Mechanical' else '' }}>Mechanical</option>
+                                    <option value="Civil" {{ 'selected' if student.department == 'Civil' else '' }}>Civil</option>
+                                    <option value="Electrical" {{ 'selected' if student.department == 'Electrical' else '' }}>Electrical</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="course" class="form-label">Course *</label>
+                                <select class="form-control" id="course" name="course" required>
+                                    <option value="">Select Course</option>
+                                    <option value="B.Tech" {{ 'selected' if student.course == 'B.Tech' else '' }}>B.Tech</option>
+                                    <option value="M.Tech" {{ 'selected' if student.course == 'M.Tech' else '' }}>M.Tech</option>
+                                    <option value="MCA" {{ 'selected' if student.course == 'MCA' else '' }}>MCA</option>
+                                    <option value="MBA" {{ 'selected' if student.course == 'MBA' else '' }}>MBA</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="year" class="form-label">Year *</label>
+                                <select class="form-control" id="year" name="year" required>
+                                    <option value="">Select Year</option>
+                                    <option value="1" {{ 'selected' if student.year == '1' else '' }}>1st Year</option>
+                                    <option value="2" {{ 'selected' if student.year == '2' else '' }}>2nd Year</option>
+                                    <option value="3" {{ 'selected' if student.year == '3' else '' }}>3rd Year</option>
+                                    <option value="4" {{ 'selected' if student.year == '4' else '' }}>4th Year</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="status" class="form-label">Status</label>
+                                <select class="form-control" id="status" name="status">
+                                    <option value="Active" {{ 'selected' if student.status == 'Active' else '' }}>Active</option>
+                                    <option value="Inactive" {{ 'selected' if student.status == 'Inactive' else '' }}>Inactive</option>
+                                    <option value="Suspended" {{ 'selected' if student.status == 'Suspended' else '' }}>Suspended</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Update Student
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

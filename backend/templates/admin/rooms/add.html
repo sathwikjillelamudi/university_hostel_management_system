@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Add Room - Hostel Management{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-door-open"></i> Add New Room</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" novalidate>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="block_id" class="form-label">Block *</label>
+                            <select class="form-select" id="block_id" name="block_id" required>
+                                <option value="">Select Block</option>
+                                {% for block in blocks %}
+                                <option value="{{ block.block_id }}" {% if request.form.block_id == block.block_id|string %}selected{% endif %}>
+                                    {{ block.block_name }} ({{ block.block_type }})
+                                </option>
+                                {% endfor %}
+                            </select>
+                            {% if 'block_id' in errors %}
+                                <div class="text-danger">{{ errors.block_id }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="room_no" class="form-label">Room Number *</label>
+                            <input type="text" class="form-control" id="room_no" name="room_no"
+                                   value="{{ request.form.room_no if request.form else '' }}" required>
+                            {% if 'room_no' in errors %}
+                                <div class="text-danger">{{ errors.room_no }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="floor" class="form-label">Floor *</label>
+                            <input type="number" class="form-control" id="floor" name="floor" min="1"
+                                   value="{{ request.form.floor if request.form else '' }}" required>
+                            {% if 'floor' in errors %}
+                                <div class="text-danger">{{ errors.floor }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="capacity" class="form-label">Capacity *</label>
+                            <input type="number" class="form-control" id="capacity" name="capacity" min="1"
+                                   value="{{ request.form.capacity if request.form else '' }}" required>
+                            {% if 'capacity' in errors %}
+                                <div class="text-danger">{{ errors.capacity }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="room_type" class="form-label">Room Type *</label>
+                            <select class="form-select" id="room_type" name="room_type" required>
+                                <option value="">Select Room Type</option>
+                                <option value="Single" {% if request.form.room_type == 'Single' %}selected{% endif %}>Single</option>
+                                <option value="Double" {% if request.form.room_type == 'Double' %}selected{% endif %}>Double</option>
+                                <option value="Shared" {% if request.form.room_type == 'Shared' %}selected{% endif %}>Shared</option>
+                            </select>
+                            {% if 'room_type' in errors %}
+                                <div class="text-danger">{{ errors.room_type }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="status" class="form-label">Status *</label>
+                            <select class="form-select" id="status" name="status" required>
+                                <option value="Available" {% if request.form.status == 'Available' or not request.form %}selected{% endif %}>Available</option>
+                                <option value="Occupied" {% if request.form.status == 'Occupied' %}selected{% endif %}>Occupied</option>
+                                <option value="Maintenance" {% if request.form.status == 'Maintenance' %}selected{% endif %}>Maintenance</option>
+                            </select>
+                            {% if 'status' in errors %}
+                                <div class="text-danger">{{ errors.status }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('admin.rooms') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Rooms
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Add Room
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

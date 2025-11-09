@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard - Hostel Management{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="fas fa-tachometer-alt"></i> Student Dashboard</h2>
+        <hr>
+    </div>
+</div>
+
+<!-- Student Info Card -->
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5><i class="fas fa-id-card"></i> Personal Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Student ID:</strong> {{ student.student_id }}</p>
+                        <p><strong>Name:</strong> {{ student.name }}</p>
+                        <p><strong>Email:</strong> {{ student.email }}</p>
+                        <p><strong>Contact:</strong> {{ student.contact_no }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Department:</strong> {{ student.department }}</p>
+                        <p><strong>Course:</strong> {{ student.course }}</p>
+                        <p><strong>Gender:</strong> {{ student.gender }}</p>
+                        <p><strong>Status:</strong>
+                            <span class="badge bg-{{ 'success' if student.status == 'Active' else 'secondary' }}">
+                                {{ student.status }}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5><i class="fas fa-money-bill-wave"></i> Payment Status</h5>
+            </div>
+            <div class="card-body text-center">
+                <h4 class="text-success">₹{{ total_paid }}</h4>
+                <p class="mb-0">Paid this month</p>
+                <hr>
+                <a href="{{ url_for('student.payments') }}" class="btn btn-outline-primary btn-sm">
+                    View Details
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Room Allocation -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5><i class="fas fa-bed"></i> Current Room Allocation</h5>
+            </div>
+            <div class="card-body">
+                {% if allocation %}
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Room Number:</strong> {{ allocation.room_no }}</p>
+                            <p><strong>Floor:</strong> {{ allocation.floor }}</p>
+                            <p><strong>Block:</strong> {{ allocation.block_name }} ({{ allocation.block_type }})</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Allocation Date:</strong> {{ allocation.allocation_date.strftime('%d/%m/%Y') }}</p>
+                            <p><strong>Status:</strong>
+                                <span class="badge bg-success">Active</span>
+                            </p>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        You are not currently allocated to any room. Please contact the administration.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Payments -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-warning text-white">
+                <h5><i class="fas fa-history"></i> Recent Payments</h5>
+            </div>
+            <div class="card-body">
+                {% if payments %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Month/Year</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for payment in payments %}
+                                    <tr>
+                                        <td>{{ payment.payment_date.strftime('%d/%m/%Y') }}</td>
+                                        <td>₹{{ payment.amount }}</td>
+                                        <td>{{ payment.payment_month }}/{{ payment.payment_year }}</td>
+                                        <td>
+                                            <span class="badge bg-{{ 'success' if payment.status == 'Paid' else 'warning' if payment.status == 'Pending' else 'danger' }}">
+                                                {{ payment.status }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="{{ url_for('student.payments') }}" class="btn btn-outline-primary">
+                            View All Payments
+                        </a>
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">No payment records found</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Payment History - Hostel Management{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="fas fa-money-bill-wave"></i> Payment History</h2>
+        <hr>
+    </div>
+</div>
+
+<!-- Payment Summary -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card bg-success text-white">
+            <div class="card-body text-center">
+                <h4>₹{{ total_paid }}</h4>
+                <p class="mb-0">Total Paid</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-warning text-white">
+            <div class="card-body text-center">
+                <h4>₹{{ total_pending }}</h4>
+                <p class="mb-0">Total Pending</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-danger text-white">
+            <div class="card-body text-center">
+                <h4>₹{{ total_late }}</h4>
+                <p class="mb-0">Late Fees</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Payment History Table -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-list"></i> All Payments</h5>
+            </div>
+            <div class="card-body">
+                {% if payments %}
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Payment ID</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Late Fee</th>
+                                    <th>Total</th>
+                                    <th>Month/Year</th>
+                                    <th>Method</th>
+                                    <th>Status</th>
+                                    <th>Transaction ID</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for payment in payments %}
+                                    <tr>
+                                        <td>{{ payment.payment_id }}</td>
+                                        <td>{{ payment.payment_date.strftime('%d/%m/%Y') }}</td>
+                                        <td>₹{{ payment.amount }}</td>
+                                        <td>₹{{ payment.late_fee }}</td>
+                                        <td><strong>₹{{ payment.amount + payment.late_fee }}</strong></td>
+                                        <td>{{ payment.payment_month }}/{{ payment.payment_year }}</td>
+                                        <td>
+                                            <span class="badge bg-secondary">{{ payment.payment_method }}</span>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-{{ 'success' if payment.status == 'Paid' else 'warning' if payment.status == 'Pending' else 'danger' }}">
+                                                {{ payment.status }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            {% if payment.transaction_id %}
+                                                {{ payment.transaction_id }}
+                                            {% else %}
+                                                <span class="text-muted">-</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="alert alert-info text-center">
+                        <i class="fas fa-info-circle"></i> No payment records found.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
